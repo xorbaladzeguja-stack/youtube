@@ -29,9 +29,9 @@ jobs:
 
       - name: Build APK
         run: |
-          dotnet publish src/YouTubeDownloader/YouTubeDownloader.csproj -f net8.0-android -c Release -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$RUNNER_TEMP/ytdl.keystore" -p:AndroidSigningKeyAlias=ytdl -p:AndroidSigningKeyPass=android123 -p:AndroidSigningStorePass=android123 -p:AcceptAndroidSDKLicenses=True
+          dotnet publish YoutubeToMP3-main/src/YouTubeDownloader/YouTubeDownloader.csproj -f net8.0-android -c Release -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$RUNNER_TEMP/ytdl.keystore" -p:AndroidSigningKeyAlias=ytdl -p:AndroidSigningKeyPass=android123 -p:AndroidSigningStorePass=android123 -p:AcceptAndroidSDKLicenses=True
 
       - uses: actions/upload-artifact@v4
         with:
           name: YouTubeDownloader-apk
-          path: src/YouTubeDownloader/bin/Release/net8.0-android/publish/*-Signed.apk
+          path: YoutubeToMP3-main/src/YouTubeDownloader/bin/Release/net8.0-android/publish/*-Signed.apk
