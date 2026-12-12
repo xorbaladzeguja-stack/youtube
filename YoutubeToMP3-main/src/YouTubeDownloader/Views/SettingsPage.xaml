@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="YouTubeDownloader.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,28" Spacing="16">
+            <Label Text="Settings" Style="{StaticResource Title}" FontSize="26" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Appearance" Style="{StaticResource Heading}" />
+                    <Label Text="Theme" Style="{StaticResource Muted}" />
+                    <Picker ItemsSource="{Binding Themes}" SelectedIndex="{Binding ThemeIndex}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Downloads" Style="{StaticResource Heading}" />
+                    <Label Text="Default audio format" Style="{StaticResource Muted}" />
+                    <Picker ItemsSource="{Binding Formats}" SelectedIndex="{Binding FormatIndex}" />
+                    <Label Text="Default download location" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    <Picker ItemsSource="{Binding Locations}" SelectedIndex="{Binding LocationIndex}" />
+                    <Label Text="{Binding LocationPath}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="History" Style="{StaticResource Heading}" />
+                    <Label Text="Empties the History list. Downloaded files are kept." Style="{StaticResource Muted}" />
+                    <Button Text="Clear history" Command="{Binding ClearHistoryCommand}" Style="{StaticResource PrimaryButton}" HeightRequest="48" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="About" Style="{StaticResource Heading}" />
+                    <Label Text="YouTube Downloader" Style="{StaticResource Body}" FontAttributes="Bold" />
+                    <Label Text="{Binding VersionText}" Style="{StaticResource Muted}" />
+                    <Label Style="{StaticResource Muted}" Text="Android port of the YoutubeToMP3 desktop app by Johnny Pack (Smoky Mountain Software). Downloads direct media links and converts them with Android's built-in codecs. Only download content you own or that is licensed for download; YouTube videos can be previewed but not saved." />
+                    <Label Text="MIT License · © Smoky Mountain Software" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

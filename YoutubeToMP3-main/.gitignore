@@ -6,3 +6,7 @@ obj
 packages
 vs
 *.vs
+# Android / MAUI
+*.keystore
+*.jks
+.vs/

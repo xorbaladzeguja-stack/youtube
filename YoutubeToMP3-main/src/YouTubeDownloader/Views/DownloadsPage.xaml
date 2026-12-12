@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="YouTubeDownloader.Views.DownloadsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Downloads">
+    <Grid RowDefinitions="Auto,*" Padding="20,18,20,0" RowSpacing="12">
+        <Label Text="Downloads" Style="{StaticResource Title}" FontSize="26" />
+        <RefreshView Grid.Row="1" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <Grid>
+                <CollectionView ItemsSource="{Binding Items}" SelectionMode="None" IsVisible="{Binding IsEmpty, Converter={StaticResource Invert}}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding Name}" Style="{StaticResource Body}" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Details}" Style="{StaticResource Muted}" />
+                                    <HorizontalStackLayout Spacing="4">
+                                        <ImageButton Source="{Binding PlayIcon}" Command="{Binding PlayCommand}" Style="{StaticResource IconButton}" SemanticProperties.Description="Play or pause" />
+                                        <ImageButton Source="ic_open" Command="{Binding OpenCommand}" Style="{StaticResource IconButton}" SemanticProperties.Description="Open" />
+                                        <ImageButton Source="ic_share" Command="{Binding ShareCommand}" Style="{StaticResource IconButton}" SemanticProperties.Description="Share" />
+                                        <ImageButton Source="ic_delete" Command="{Binding DeleteCommand}" Style="{StaticResource IconButton}" SemanticProperties.Description="Delete" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.Footer><BoxView HeightRequest="16" Color="Transparent" /></CollectionView.Footer>
+                </CollectionView>
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" VerticalOptions="Center" Spacing="8">
+                    <Image Source="ic_downloads" WidthRequest="56" HeightRequest="56" Opacity="0.5" />
+                    <Label Text="No downloads yet" Style="{StaticResource Heading}" HorizontalOptions="Center" />
+                    <Label Text="Files you save will show up here." Style="{StaticResource Muted}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </RefreshView>
+    </Grid>
+</ContentPage>

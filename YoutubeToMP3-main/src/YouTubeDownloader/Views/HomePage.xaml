@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="YouTubeDownloader.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Home">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,28" Spacing="16">
+
+            <!-- Header -->
+            <HorizontalStackLayout Spacing="14">
+                <Border WidthRequest="50" HeightRequest="50" Background="{StaticResource AccentGradient}" StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                    <Image Source="ic_music_white" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout VerticalOptions="Center" Spacing="1">
+                    <Label Text="YouTube Downloader" Style="{StaticResource Title}" />
+                    <Label Text="Save audio from links you have rights to" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- URL card -->
+            <Border x:Name="UrlCard" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Entry Grid.Column="0" Text="{Binding Url}" Placeholder="Paste a link…" Keyboard="Url"
+                               ReturnType="Go" ReturnCommand="{Binding AnalyzeCommand}" ClearButtonVisibility="Never" />
+                        <ImageButton Grid.Column="1" Source="ic_paste" Command="{Binding PasteCommand}" Style="{StaticResource IconButton}"
+                                     AutomationId="PasteButton" SemanticProperties.Description="Paste from clipboard" />
+                        <ImageButton Grid.Column="2" Source="ic_close" Command="{Binding ClearCommand}" IsVisible="{Binding HasUrl}"
+                                     Style="{StaticResource IconButton}" SemanticProperties.Description="Clear" />
+                    </Grid>
+                    <Button Text="Analyze" Command="{Binding AnalyzeCommand}" IsEnabled="{Binding IsNotBusy}" Style="{StaticResource PrimaryButton}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="28" />
+                    <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextColor="#F87171" FontSize="13.5" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Preview card -->
+            <Border x:Name="PreviewCard" Style="{StaticResource Card}" IsVisible="{Binding HasMedia}" Padding="0">
+                <VerticalStackLayout Spacing="0">
+                    <Grid HeightRequest="190" BackgroundColor="{AppThemeBinding Light=#E4E7F5, Dark=#0A0E24}">
+                        <Image Source="{Binding Media.Thumbnail}" Aspect="AspectFill" />
+                        <Image Source="ic_music_white" Opacity="0.25" WidthRequest="48" HeightRequest="48" IsVisible="False">
+                            <Image.Triggers>
+                                <DataTrigger TargetType="Image" Binding="{Binding Media.Thumbnail}" Value="{x:Null}">
+                                    <Setter Property="IsVisible" Value="True" />
+                                </DataTrigger>
+                            </Image.Triggers>
+                        </Image>
+                    </Grid>
+                    <VerticalStackLayout Padding="16" Spacing="6">
+                        <Label Text="{Binding Media.Title}" Style="{StaticResource Heading}" MaxLines="3" LineBreakMode="TailTruncation" />
+                        <Label Text="{Binding Media.Subtitle}" Style="{StaticResource Muted}" />
+                        <Border IsVisible="{Binding Media.HasNotice}" StrokeThickness="0" Padding="12" Margin="0,6,0,0"
+                                BackgroundColor="{AppThemeBinding Light=#EFEAFE, Dark=#1B1640}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                            <Label Text="{Binding Media.Notice}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Options + download -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding ShowOptions}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Format" Style="{StaticResource Heading}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" Text="MP3" Style="{StaticResource ChipButton}" Command="{Binding SelectFormatCommand}" CommandParameter="Mp3">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding Format}" Value="Mp3">
+                                    <Setter Property="Background" Value="{StaticResource AccentGradient}" /><Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Grid.Column="1" Text="OGG" Style="{StaticResource ChipButton}" Command="{Binding SelectFormatCommand}" CommandParameter="Ogg">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding Format}" Value="Ogg">
+                                    <Setter Property="Background" Value="{StaticResource AccentGradient}" /><Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Grid.Column="2" Text="AAC" Style="{StaticResource ChipButton}" Command="{Binding SelectFormatCommand}" CommandParameter="Aac">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding Format}" Value="Aac">
+                                    <Setter Property="Background" Value="{StaticResource AccentGradient}" /><Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+
+                    <Label Text="Audio quality" Style="{StaticResource Heading}" IsVisible="{Binding SupportsQuality}" />
+                    <Picker Title="Bitrate" ItemsSource="{Binding QualityOptions}" ItemDisplayBinding="{Binding Label}"
+                            SelectedItem="{Binding SelectedQuality}" IsVisible="{Binding SupportsQuality}" />
+                    <Label Text="{Binding QualityNote}" Style="{StaticResource Muted}" />
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                        <CheckBox IsChecked="{Binding RightsConfirmed}" VerticalOptions="Start" />
+                        <Label Grid.Column="1" Style="{StaticResource Muted}" VerticalOptions="Center"
+                               Text="I own this content or it is licensed for download, and saving it complies with the source's terms." />
+                    </Grid>
+
+                    <Button x:Name="DownloadButton" Text="Download" Style="{StaticResource PrimaryButton}" HeightRequest="60" FontSize="18"
+                            Command="{Binding DownloadCommand}" IsEnabled="{Binding CanDownload}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Queue -->
+            <VerticalStackLayout IsVisible="{Binding HasJobs}" Spacing="10">
+                <Label Text="Queue" Style="{StaticResource Heading}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Jobs}" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Title}" Style="{StaticResource Body}" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2" />
+                                        <Button Grid.Column="1" Text="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsRunning}"
+                                                BackgroundColor="Transparent" TextColor="#F87171" FontSize="13" HeightRequest="32" Padding="8,0" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Progress}" IsVisible="{Binding ShowDeterminate}" HeightRequest="8" />
+                                    <ActivityIndicator IsRunning="{Binding IsIndeterminate}" IsVisible="{Binding IsIndeterminate}" HeightRequest="22" HorizontalOptions="Start" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding StatusText}" Style="{StaticResource Muted}" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1" Text="{Binding PercentText}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                                    </Grid>
+                                    <Label Text="{Binding SizeText}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

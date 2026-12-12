@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="YouTubeDownloader.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:YouTubeDownloader.Views"
+       Shell.NavBarIsVisible="False"
+       Shell.BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#0A0E24}"
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#0A0E24}"
+       Shell.TabBarForegroundColor="#8B5CF6"
+       Shell.TabBarTitleColor="#8B5CF6"
+       Shell.TabBarUnselectedColor="#6B7499">
+    <TabBar>
+        <ShellContent Title="Home" Icon="ic_home" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Downloads" Icon="ic_downloads" Route="downloads" ContentTemplate="{DataTemplate views:DownloadsPage}" />
+        <ShellContent Title="History" Icon="ic_history" Route="history" ContentTemplate="{DataTemplate views:HistoryPage}" />
+        <ShellContent Title="Settings" Icon="ic_settings" Route="settings" ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+</Shell>
